@@ -41,12 +41,13 @@ try { SAVED = JSON.parse(localStorage.getItem(SKEY) || "[]"); } catch (e) {}
 const storeSaved = () => { try { localStorage.setItem(SKEY, JSON.stringify(SAVED)); return true; } catch (e) { say("Your phone storage is full. Delete some old sheets."); return false; } };
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const curSaved = () => SAVED.find((x) => x.id === S.cur[S.tab]);
-const defTitle = () => {
-  const D = S[S.tab], d = D.rows.map((r) => r.date).filter(Boolean).sort().pop();
+// month of the sheet: from its latest date, or this month if no dates yet
+const sheetMonth = () => {
+  const d = S[S.tab].rows.map((r) => r.date).filter(Boolean).sort().pop();
   const m = d ? new Date(d + "T12:00") : new Date();
-  const mon = ["January","February","March","April","May","June","July","August","September","October","November","December"][m.getMonth()];
-  return `${S.tab === "ot" ? "Overtime" : "Travel"} ${mon} ${m.getFullYear()}`;
+  return `${["January","February","March","April","May","June","July","August","September","October","November","December"][m.getMonth()]} ${m.getFullYear()}`;
 };
+const defTitle = () => `${S.tab === "ot" ? "Overtime" : "Travel"} ${sheetMonth()}`;
 function autosave() {
   const x = curSaved(); if (!x) return;
   x.data = clone(S[S.tab]); x.updated = Date.now(); storeSaved();
@@ -424,7 +425,7 @@ let dl = null;
 const say = (t) => { $("msg").textContent = t; };
 const fileBase = () => {
   const D = S.tab === "ot" ? S.ot : S.tr;
-  return `${S.tab === "ot" ? "Overtime Worksheet" : "Travel Worksheet"}${D.name ? " - " + D.name.trim() : ""}`;
+  return `${S.tab === "ot" ? "Overtime Worksheet" : "Travel Worksheet"}${D.name.trim() ? " - " + D.name.trim() : ""} - ${sheetMonth()}`;
 };
 async function offer(filename, data) {
   if (!dl) {
