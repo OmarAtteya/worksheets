@@ -428,7 +428,7 @@ let dl = null;
 const say = (t) => { $("msg").textContent = t; };
 const fileBase = () => {
   const D = S.tab === "ot" ? S.ot : S.tr;
-  return [D.name.trim(), sheetMonth()].filter(Boolean).join(" - "); // e.g. "عمر عطية - December 2026"
+  return [S.tab === "ot" ? "OT" : "TW", D.name.trim(), sheetMonth()].filter(Boolean).join(" - "); // e.g. "TW - عمر عطية - December 2026"
 };
 async function offer(filename, data) {
   if (!dl) {
