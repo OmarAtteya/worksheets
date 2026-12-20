@@ -41,10 +41,13 @@ try { SAVED = JSON.parse(localStorage.getItem(SKEY) || "[]"); } catch (e) {}
 const storeSaved = () => { try { localStorage.setItem(SKEY, JSON.stringify(SAVED)); return true; } catch (e) { say("Your phone storage is full. Delete some old sheets."); return false; } };
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const curSaved = () => SAVED.find((x) => x.id === S.cur[S.tab]);
-// month of the sheet: from its latest date, or this month if no dates yet
+// month of the sheet: the company month runs from the 21st to the 20th,
+// so a date on/after the 21st belongs to the next month (21 Nov – 20 Dec = December).
+// Uses the sheet's latest date, or today if no dates yet.
 const sheetMonth = () => {
   const d = S[S.tab].rows.map((r) => r.date).filter(Boolean).sort().pop();
   const m = d ? new Date(d + "T12:00") : new Date();
+  if (m.getDate() >= 21) m.setDate(1), m.setMonth(m.getMonth() + 1);
   return `${["January","February","March","April","May","June","July","August","September","October","November","December"][m.getMonth()]} ${m.getFullYear()}`;
 };
 const defTitle = () => `${S.tab === "ot" ? "Overtime" : "Travel"} ${sheetMonth()}`;
