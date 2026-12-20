@@ -428,7 +428,7 @@ let dl = null;
 const say = (t) => { $("msg").textContent = t; };
 const fileBase = () => {
   const D = S.tab === "ot" ? S.ot : S.tr;
-  return `${S.tab === "ot" ? "Overtime Worksheet" : "Travel Worksheet"}${D.name.trim() ? " - " + D.name.trim() : ""} - ${sheetMonth()}`;
+  return [D.name.trim(), sheetMonth()].filter(Boolean).join(" - "); // e.g. "عمر عطية - December 2026"
 };
 async function offer(filename, data) {
   if (!dl) {
