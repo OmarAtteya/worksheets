@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NMG worksheets</title>
+<meta name="claude:search" content="A phone-friendly form app for filling in two company worksheets: an overtime sheet (date, day, place, from, to, hours) and a travel sheet (date, place, governorate, costs, note). A live A4 preview shows the printed form as you type; ticket photos can be attached to travel lines and print on extra pages. Sheets can be saved by name on the device and reopened later, and the filled sheet saves as a PDF. Also known as a timesheet or expense form filler.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3a5c">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1620);--ink:light-dark(#122033,#e8eef5);--mut:light-dark(#5a6878,#9fb0c2);
+--line:light-dark(#d5dde6,#24364a);--card:light-dark(#ffffff,#142130);--soft:light-dark(#eef3f8,#172738);
+--deep:#0b3a5c;--deep2:#0f4c75;--pen:light-dark(#1f3a93,#9db4ff);--hot:#e4572e;--ok:#1b7f5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arimo,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip;padding-bottom:110px}
+header{background:var(--deep);color:#fff;padding:14px 16px 18px}
+.in{max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.brand img{height:44px;width:auto;background:#fff;border-radius:10px;padding:6px 10px}
+.brand h1{font-size:clamp(17px,4.6vw,22px);line-height:1.15;margin:0;font-weight:700}
+.brand p{margin:2px 0 0;font-size:14px;color:#b9d0e4}
+.brand .hl{margin-inline-start:auto;white-space:nowrap;flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #5d86a8;background:transparent;color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.co{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;color:#b9d0e4}
+.co button{flex:1;height:52px;border-radius:12px;border:3px solid transparent;background:#fff;padding:4px 8px;cursor:pointer;opacity:.55}
+.co button img{height:100%;width:100%;object-fit:contain}
+.co button[aria-pressed=true]{border-color:#f5a524;opacity:1}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#072b45;padding:4px;border-radius:14px}
+.tabs button{min-height:48px;border:0;border-radius:11px;background:transparent;color:#b9d0e4;font:inherit;font-weight:700;cursor:pointer}
+.tabs button small{display:block;font-size:12px;font-weight:400;line-height:1;opacity:.8;font-family:Arimo,Arial,sans-serif}
+.tabs button[aria-selected=true]{background:#fff;color:var(--deep)}
+.help{background:var(--soft);border-bottom:1px solid var(--line)}
+.help .in{padding:16px}
+.help h2{font-size:18px;margin:0 0 8px}
+.help ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.help p{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.help[hidden]{display:none}
+main{display:grid;gap:24px;padding:16px;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:0 auto}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.pv{position:sticky;top:12px}}
+h3{font-size:15px;margin:0 0 8px;color:var(--mut);font-weight:600}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+input{width:100%;min-height:46px;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--pen)}
+input:focus{border-color:var(--deep2)}
+input:focus-visible,button:focus-visible,summary:focus-visible,.up:focus-within{outline:3px solid #5aa9e6;outline-offset:2px}
+.top{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:18px}
+.row{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--deep2);border-radius:14px;padding:14px;margin-bottom:12px;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));box-shadow:0 2px 8px rgba(11,58,92,.06)}
+.row .w{grid-column:1/-1}
+.rh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--deep2)}
+:root[data-theme=dark] .rh{color:#8cc2ea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rh{color:#8cc2ea}}
+.rh span{display:inline-flex;align-items:center;gap:8px}
+.rh span::before{content:attr(data-n);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--deep2);color:#fff;font-size:14px;font-family:Arimo,Arial,sans-serif}
+.rh button{border:0;background:none;color:var(--mut);font:inherit;font-size:14px;min-height:44px;padding:0 8px;cursor:pointer}
+.add{width:100%;min-height:52px;border:2px dashed var(--deep2);border-radius:14px;background:none;color:var(--deep2);font:inherit;font-weight:700;cursor:pointer}
+:root[data-theme=dark] .add{color:#8cc2ea;border-color:#3d6d93}
+.sum{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding:14px 18px;border-radius:14px;background:var(--deep);color:#fff;font-weight:700}
+.sum b{font-size:28px;font-family:Arimo,Arial,sans-serif}
+.pv #pages canvas{width:100%;height:auto;display:block;margin-bottom:14px;border-radius:6px;box-shadow:0 6px 24px rgba(11,58,92,.18);background:#fff}
+.pv p{margin:0;font-size:13px;color:var(--mut)}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(11,58,92,.08)}
+.bar .in{display:flex;gap:8px;flex-wrap:wrap}
+.bar button{min-height:52px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
+#pdf{flex:1 1 160px;background:var(--hot);color:#fff;font-size:17px}
+#clear{flex:0 1 120px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+#msg{width:100%;font-size:14px;color:var(--mut);margin:0}
+#msg:empty{display:none}
+button:disabled{opacity:.55;cursor:wait}
+.exps{display:grid;gap:10px;background:var(--soft);border-radius:12px;padding:10px}
+.exh{font-size:14px;color:var(--mut);font-weight:600}
+.ex{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+.exr{display:flex;gap:6px;flex-wrap:wrap}
+.exr select{flex:1 1 110px;min-height:46px;font:inherit;font-size:16px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.exr input{flex:1 1 100px;width:auto}
+.exr .x{flex:none;width:46px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--hot);font-size:20px;cursor:pointer}
+.addex{min-height:44px;border:1px dashed var(--deep2);border-radius:10px;background:none;color:var(--deep2);font:inherit;font-weight:600;cursor:pointer}
+:root[data-theme=dark] .addex{color:#8cc2ea}
+.pics{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.th{position:relative;width:72px;height:72px}
+.th img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.th button{position:absolute;top:-8px;left:-8px;width:28px;height:28px;border-radius:50%;border:2px solid var(--card);background:var(--hot);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.up{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border:1px dashed var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-size:15px;margin:0;cursor:pointer}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:15px;color:var(--ink)}
+.chk input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--deep2)}
+.sv{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:18px}
+.svh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.svh small,.svl small{display:block;font-size:13px;color:var(--mut)}
+.svb{display:flex;gap:8px}
+.sv button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.sv button.pri{background:var(--ok);color:#fff;border-color:var(--ok)}
+.svn{margin-top:12px}.svn div{display:flex;gap:8px}.svn input{flex:1}
+.svl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.svl li{display:flex;gap:8px}
+.sv .op{flex:1;text-align:start;padding:8px 12px;font-weight:400}
+.sv .rm{color:var(--hot)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<div class="brand"><img id="brand-logo" src="logo-nmg.png" alt="NMG"><div><h1>Travel &amp; Overtime Sheets</h1><p>Fill in your sheet and save it as PDF</p></div><button class="hl" id="help-btn" aria-expanded="false" aria-controls="help">Help</button></div>
+<div class="co" role="group" aria-label="Choose your company"><span>Company:</span><button data-co="nmg" aria-pressed="true"><img src="logo-nmg.png" alt="NMG"></button><button data-co="stream" aria-pressed="false"><img src="logo-stream.png" alt="STREAM"></button></div>
+<div class="tabs" role="tablist">
+<button id="t-ot" role="tab" aria-selected="true">Overtime</button>
+<button id="t-tr" role="tab" aria-selected="false">Travel</button>
+</div></div></header>
+<section class="help" id="help" hidden><div class="in">
+<h2>How to use</h2>
+<ol>
+<li>Pick your company at the top (NMG or STREAM). Its logo prints on your sheet.</li>
+<li>Choose the sheet: <b>Overtime</b> or <b>Travel</b>.</li>
+<li>Type your name (and your department on the Travel sheet).</li>
+<li>For each day tap <b>+ Add line</b> and fill in the date and place. On Overtime, the day and the hours fill in by themselves from the date and times.</li>
+<li>On Travel, add each expense of the day under <b>Expenses</b>: pick the type (Tickets, Uber, Taxi, Fuel, Other…) and type the amount. Use <b>+ Add expense</b> for more, and <b>+ Photo</b> for the receipt. The amounts print together at the start of the Costs box (for example "300 + 200"), leaving room to add more by hand. Each photo gets its own page in the PDF.</li>
+<li>Tap <b>Save</b> and give the sheet a name so you can come back to it from <b>My sheets</b>. After that every change saves by itself.</li>
+<li>Tap <b>Save PDF</b> at the bottom, then print it or send it.</li>
+</ol>
+<div id="install"><h2 style="margin-top:14px">Install it on your phone</h2>
+<ol>
+<li><b>Android:</b> open the link in Chrome, tap the three dots ⋮ at the top, and choose <b>Install app</b> or <b>Add to Home screen</b>.</li>
+<li><b>iPhone:</b> open the link in Safari, tap the Share button, and choose <b>Add to Home Screen</b>.</li>
+</ol>
+<p>An icon appears on your home screen. Open the app from it like any other app, even without internet.</p></div>
+<p>Your sheets are saved only on your own phone, and nobody else can see them. Clearing your browser data deletes them.</p>
+</div></section>
+<main>
+<section id="form" aria-label="Sheet details"></section>
+<section class="pv" aria-label="Preview">
+<h3>Preview: this is exactly how the PDF looks</h3>
+<div id="pages"></div>
+</section>
+</main>
+<div class="bar"><div class="in">
+<button id="pdf">Save PDF</button>
+<button id="clear">New sheet</button>
+<p id="msg" role="status"></p>
+</div></div>
+<script src="lib/jspdf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
